@@ -152,7 +152,7 @@ function App() {
 
     return (
         <div className="min-h-screen bg-gray-50 p-6 font-vazirmatn flex flex-col items-center" dir={language === 'fa' ? 'rtl' : 'ltr'}>
-            <header className="w-full max-w-4xl bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200">
+            <header className="w-full max-w-7xl bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200">
                 <div className="flex justify-between items-center mb-6">
                     <h1 className="text-3xl font-bold text-gray-800">
                         {language === 'fa' ? 'داشبورد مدیریتی پروژه' : 'Project Management Dashboard'}
@@ -176,7 +176,7 @@ function App() {
                 </div>
             </header>
 
-            <main className="w-full max-w-4xl">
+            <main className="w-full max-w-7xl">
                 <Routes>
                     <Route path="/" element={
                         loggedInUserRole ? (
