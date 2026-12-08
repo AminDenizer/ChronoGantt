@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "Project-041 API Collection",
+    "description": "Sequential API test collection for Project-041 (Users, Tasks, ReportLinks, ReportSubCategories). Change `baseUrl` to your VPS URL when deploying.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost/api" },
+    { "key": "appId", "value": "myganttproject-471e7" },
+    { "key": "adminUser", "value": "admin" },
+    { "key": "adminPass", "value": "admin" },
+    { "key": "workerUser", "value": "worker1" },
+    { "key": "workerPass", "value": "worker1" },
+    { "key": "createdTaskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{adminUser}}\",\n  \"password\": \"{{adminPass}}\",\n  \"appId\": \"{{appId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "login"]
+        }
+      }
+    },
+    {
+      "name": "2. Login Worker",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{workerUser}}\",\n  \"password\": \"{{workerPass}}\",\n  \"appId\": \"{{appId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "login"]
+        }
+      }
+    },
+    {
+      "name": "3. Get All Users",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/users?appId={{appId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["users"],
+          "query": [{ "key": "appId", "value": "{{appId}}" }]
+        }
+      }
+    },
+    {
+      "name": "4. Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/tasks?appId={{appId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"],
+          "query": [{ "key": "appId", "value": "{{appId}}" }]
+        }
+      }
+    },
+    {
+      "name": "5. Create Test Task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if (json && json._id) { pm.collectionVariables.set('createdTaskId', json._id); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman Test Task\",\n  \"description\": \"Created via Postman Collection Runner\",\n  \"assignedTo\": \"{{workerUser}}\",\n  \"status\": \"pending\",\n  \"appId\": \"{{appId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "6. Get Report Links",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/reportLinks?appId={{appId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["reportLinks"],
+          "query": [{ "key": "appId", "value": "{{appId}}" }]
+        }
+      }
+    }
+  ]
+}

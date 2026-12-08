@@ -4,8 +4,8 @@ info:
   version: 1.0.0
   description: API documentation for the project dashboard backend.
 servers:
-  - url: http://localhost/api
-    description: Local development server
+  - url: /api
+    description: Current server (works on localhost and VPS)
 
 tags:
   - name: Users
