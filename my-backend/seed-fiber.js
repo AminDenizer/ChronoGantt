@@ -72,11 +72,11 @@ const ReportLink = require('./models/ReportLink');
   // 4. ReportLinks
   await ReportLink.deleteMany({ ownerId: { $in: ['worker1', 'worker2'] } });
   const links = [
-    { nameFa: 'گزارش ماهانه زیرساخت پسیو', nameEn: 'Passive Infrastructure Monthly', url: '/api/samples/worker1-30h.html', ownerId: 'worker1', reportCategory: '30 Hours', reportSubCategory: 'Monthly Summary' },
-    { nameFa: 'گزارش تست OTDR و فیوژن', nameEn: 'OTDR & Fusion Test Report', url: '/api/samples/worker1-biweekly.html', ownerId: 'worker1', reportCategory: 'Twice a week', reportSubCategory: 'Technical & Test Report' },
+    { nameFa: 'گزارش ماهانه زیرساخت پسیو', nameEn: 'Passive Infrastructure Monthly', url: '/api/samples/worker1-monthly.html', ownerId: 'worker1', reportCategory: '30 Hours', reportSubCategory: 'Monthly Summary' },
+    { nameFa: 'گزارش تست OTDR و فیوژن', nameEn: 'OTDR & Fusion Test Report', url: '/api/samples/worker1-work.html', ownerId: 'worker1', reportCategory: 'Twice a week', reportSubCategory: 'Technical & Test Report' },
 
-    { nameFa: 'گزارش ماهانه تجهیزات اکتیو', nameEn: 'Active GPON Monthly Report', url: '/api/samples/worker2-30h.html', ownerId: 'worker2', reportCategory: '30 Hours', reportSubCategory: 'Monthly Summary' },
-    { nameFa: 'گزارش راه‌اندازی OLT و ONT', nameEn: 'OLT & ONT Commissioning Report', url: '/api/samples/worker2-biweekly.html', ownerId: 'worker2', reportCategory: 'Twice a week', reportSubCategory: 'Technical & Test Report' }
+    { nameFa: 'گزارش ماهانه تجهیزات اکتیو', nameEn: 'Active GPON Monthly Report', url: '/api/samples/worker2-monthly.html', ownerId: 'worker2', reportCategory: '30 Hours', reportSubCategory: 'Monthly Summary' },
+    { nameFa: 'گزارش راه‌اندازی OLT و ONT', nameEn: 'OLT & ONT Commissioning Report', url: '/api/samples/worker2-work.html', ownerId: 'worker2', reportCategory: 'Twice a week', reportSubCategory: 'Technical & Test Report' }
   ];
   await ReportLink.insertMany(links);
 
