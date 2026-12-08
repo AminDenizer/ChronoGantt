@@ -83,7 +83,7 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
     }
 
     return (
-        <div className="w-full max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200 font-inter">
+        <div className="w-full max-w-7xl mx-auto bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200 font-inter">
             <h2 className="text-2xl font-bold text-gray-800 mb-4 text-center">
                 {language === 'fa' ? 'داشبورد کارگر' : 'Worker Dashboard'}
             </h2>
