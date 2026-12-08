@@ -83,7 +83,7 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
     }
 
     return (
-        <div className="w-full max-w-7xl mx-auto bg-gradient-to-br from-slate-50 via-white to-blue-50 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 font-inter">
+        <div className="w-full max-w-7xl mx-auto bg-gradient-to-br from-blue-50 via-white to-indigo-50 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 font-inter">
             <h2 className="text-2xl font-bold text-gray-800 mb-4 text-center">
                 {language === 'fa' ? 'داشبورد کارمند' : 'Employee Dashboard'}
             </h2>
@@ -129,16 +129,16 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
                             {tasks.length > 0 ? (
                                 tasks.map(task => (
                                     <tr key={task.id} className="border-b border-gray-100 hover:bg-gray-50">
-                                        <td className="py-3 px-4 text-sm text-gray-800">{task.fa}</td>
-                                        <td className="py-3 px-4 text-sm text-gray-800">{task.en}</td>
-                                        <td className="py-3 px-4 text-sm text-gray-800">
+                                        <td className="py-3 px-4 text-center text-sm text-gray-800">{task.fa}</td>
+                                        <td className="py-3 px-4 text-center text-sm text-gray-800">{task.en}</td>
+                                        <td className="py-3 px-4 text-center text-sm text-gray-800">
                                             {/* Using the correct formatting functions based on language */}
                                             {task.startDate ? (language === 'fa' ? formatGregorianToJalaliForDisplay(task.startDate) : formatGregorianForDisplay(task.startDate)) : 'N/A'}
                                         </td>
-                                        <td className="py-3 px-4 text-sm text-gray-800">
+                                        <td className="py-3 px-4 text-center text-sm text-gray-800">
                                             {task.endDate ? (language === 'fa' ? formatGregorianToJalaliForDisplay(task.endDate) : formatGregorianForDisplay(task.endDate)) : 'N/A'}
                                         </td>
-                                        <td className="py-3 px-4 text-sm text-gray-800">
+                                        <td className="py-3 px-4 text-center text-sm text-gray-800">
                                             <span className={`px-2 py-1 rounded-full text-xs font-semibold ${task.isComplete ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
                                                 {task.isComplete ? (language === 'fa' ? 'انجام شده' : 'Completed') : (language === 'fa' ? 'در حال انجام' : 'In Progress')}
                                             </span>
@@ -186,11 +186,11 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
                                     .filter(link => link.url)
                                     .map(link => (
                                         <tr key={link.id} className="border-b border-gray-100 hover:bg-gray-50">
-                                            <td className="py-3 px-4 text-sm text-gray-800">{language === 'fa' ? link.nameFa : link.nameEn}</td>
-                                            <td className="py-3 px-4 text-sm text-gray-800">
+                                            <td className="py-3 px-4 text-center text-sm text-gray-800">{language === 'fa' ? link.nameFa : link.nameEn}</td>
+                                            <td className="py-3 px-4 text-center text-sm text-gray-800">
                                                 {getReportCategoryDisplayName(link.reportCategory, language)}
                                             </td>
-                                            <td className="py-3 px-4 text-sm text-gray-800">
+                                            <td className="py-3 px-4 text-center text-sm text-gray-800">
                                                 {getReportSubCategoryDisplayName(link.reportSubCategory, language)}
                                             </td>
                                             <td className="py-3 px-4 text-sm text-blue-600 hover:underline">
