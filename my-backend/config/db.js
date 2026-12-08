@@ -3,8 +3,8 @@
 
 const mongoose = require('mongoose');
 
-// MongoDB Connection String - Hardcoded as per your request
-const MONGODB_URI = 'mongodb://Denizer:IchBinAminDenizer@mongodb:27017/project_dashboard?authSource=admin';
+// MongoDB Connection String - Uses environment variable if provided, otherwise falls back to default
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://Denizer:IchBinAminDenizer@mongodb:27017/project_dashboard?authSource=admin';
 
 const connectDB = async () => {
     try {
