@@ -108,19 +108,19 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
                     <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-sm">
                         <thead>
                             <tr className="bg-gray-100 border-b border-gray-200">
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700 rounded-tl-lg">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700 rounded-tl-lg">
                                     {language === 'fa' ? 'تسک (فارسی)' : 'Task (Persian)'}
                                 </th>
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700">
                                     {language === 'fa' ? 'تسک (انگلیسی)' : 'Task (English)'}
                                 </th>
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700">
                                     {language === 'fa' ? 'شروع' : 'Start'}
                                 </th>
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700">
                                     {language === 'fa' ? 'پایان' : 'End'}
                                 </th>
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700 rounded-tr-lg">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700 rounded-tr-lg">
                                     {language === 'fa' ? 'وضعیت' : 'Status'}
                                 </th>
                             </tr>
@@ -166,16 +166,16 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
                     <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-sm">
                         <thead>
                             <tr className="bg-gray-100 border-b border-gray-200">
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700 rounded-tl-lg">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700 rounded-tl-lg">
                                     {language === 'fa' ? 'نام گزارش (فارسی)' : 'Report Name (Persian)'}
                                 </th>
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700">
                                     {language === 'fa' ? 'دسته بندی' : 'Category'}
                                 </th>
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700">
                                     {language === 'fa' ? 'زیر دسته' : 'Sub-Category'}
                                 </th>
-                                <th className="py-3 px-4 text-right text-sm font-semibold text-gray-700 rounded-tr-lg">
+                                <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700 rounded-tr-lg">
                                     {language === 'fa' ? 'لینک' : 'Link'}
                                 </th>
                             </tr>
