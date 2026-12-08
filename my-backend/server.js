@@ -2,6 +2,7 @@
 // A Node.js server for authentication and data management using MongoDB and Mongoose
 
 const express = require('express');
+const path = require('path');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const connectDB = require('./config/db'); // Import database connection function
@@ -29,6 +30,9 @@ app.use('/users', userRoutes); // All user-related routes will be prefixed with 
 app.use('/tasks', taskRoutes); // All task-related routes will be prefixed with /tasks
 app.use('/reportLinks', reportLinkRoutes); // All report link-related routes will be prefixed with /reportLinks
 app.use('/reportSubCategories', reportSubCategoryRoutes); // All report sub-category routes will be prefixed with /reportSubCategories
+
+// Static sample reports and timetables
+app.use('/samples', express.static(path.join(__dirname, 'public/samples')));
 
 // Swagger UI setup
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
