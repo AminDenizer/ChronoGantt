@@ -157,7 +157,7 @@ const AdminPanel = ({ userRole, username, language, setError: setAppError, setLo
     }
 
     return (
-        <div className="w-full max-w-4xl bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200">
+        <div className="w-full max-w-7xl bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200">
             {/* پیام های UI */}
             {uiMessage && (
                 <div className={`fixed top-4 left-1/2 -translate-x-1/2 p-4 rounded-md shadow-lg z-50 transition-all duration-300 ${

@@ -13,8 +13,8 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
 
     // Helper to get display name for report category
     const reportCategories = [
-        { fa: '30 ساعته', en: '30 Hours' },
-        { fa: 'گزارش دوهفته', en: 'Twice a week' }
+        { fa: 'گزارش ماهانه', en: '30 Hours' },
+        { fa: 'گزارشات کاری', en: 'Twice a week' }
     ];
     const getReportCategoryDisplayName = (categoryEn, lang) => {
         const category = reportCategories.find(c => c.en === categoryEn);
