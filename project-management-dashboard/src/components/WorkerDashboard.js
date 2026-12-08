@@ -79,13 +79,13 @@ const WorkerDashboard = ({ userRole, username, timeTableUrl, language }) => { //
 
     // Render a message if the user does not have worker permissions
     if (userRole !== 'worker') {
-        return <p className="text-red-500 font-medium text-center p-4">{language === 'fa' ? 'شما اجازه دسترسی به داشبورد کارگر را ندارید.' : 'You do not have permission to view the worker dashboard.'}</p>;
+        return <p className="text-red-500 font-medium text-center p-4">{language === 'fa' ? 'شما اجازه دسترسی به داشبورد کارمند را ندارید.' : 'You do not have permission to view the employee dashboard.'}</p>;
     }
 
     return (
         <div className="w-full max-w-7xl mx-auto bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200 font-inter">
             <h2 className="text-2xl font-bold text-gray-800 mb-4 text-center">
-                {language === 'fa' ? 'داشبورد کارگر' : 'Worker Dashboard'}
+                {language === 'fa' ? 'داشبورد کارمند' : 'Employee Dashboard'}
             </h2>
             <div className="text-lg text-gray-700 mb-4 text-center">
                 {language === 'fa' ? 'کاربر وارد شده:' : 'Logged in as:'}{' '}
