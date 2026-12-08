@@ -207,8 +207,8 @@ const AdminPanel = ({ userRole, username, language, setError: setAppError, setLo
                 showMessage={showMessage}
                 handleDeleteConfirmation={handleDeleteConfirmation}
                 reportCategories={[
-                    { fa: '30 ساعته', en: '30 Hours' },
-                    { fa: 'گزارش دوهفته', en: 'Twice a week' }
+                    { fa: 'گزارش ماهانه', en: '30 Hours' },
+                    { fa: 'گزارشات کاری', en: 'Twice a week' }
                 ]}
                 isDeleting={isDeleting}
             />
