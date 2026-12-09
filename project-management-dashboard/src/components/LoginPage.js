@@ -7,6 +7,7 @@ import { loginUser } from '../api'; // Import API function
 const LoginPage = ({ setLoggedIn, language, setError: setAppError, setLoading }) => { // Renamed setError prop to setAppError
     const [usernameInput, setUsernameInput] = useState('');
     const [passwordInput, setPasswordInput] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState(''); // Local error state for login form
     const [isLoggingIn, setIsLoggingIn] = useState(false); // Local loading state for the button
 
@@ -39,40 +40,54 @@ const LoginPage = ({ setLoggedIn, language, setError: setAppError, setLoading })
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 font-vazirmatn" dir={language === 'fa' ? 'rtl' : 'ltr'}>
-            <div className="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full text-center border border-blue-200">
-                <h1 className="text-3xl font-bold text-blue-700 mb-6">
+        <div className="flex flex-col items-center justify-center py-12 px-4 font-vazirmatn" dir={language === 'fa' ? 'rtl' : 'ltr'}>
+            <div className="bg-white/95 backdrop-blur-md p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border border-white/20">
+                <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-md">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h1 className="text-2xl font-bold text-slate-800 mb-2">
                     {language === 'fa' ? 'ورود به داشبورد مدیریتی' : 'Management Dashboard Login'}
                 </h1>
-                <p className="text-gray-600 mb-8">
-                    {language === 'fa' ? 'لطفاً نام کاربری و رمز عبور خود را وارد کنید:' : 'Please enter your username and password:'}
+                <p className="text-sm text-slate-500 mb-6">
+                    {language === 'fa' ? 'لطفاً نام کاربری و رمز عبور خود را وارد کنید' : 'Please enter your username and password'}
                 </p>
-                <div className="space-y-4">
+                <form onSubmit={handleLogin} className="space-y-4">
                     <input
                         type="text"
                         placeholder={language === 'fa' ? 'نام کاربری' : 'Username'}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-800"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-800 transition"
                         value={usernameInput}
                         onChange={(e) => setUsernameInput(e.target.value)}
                         required
-                        disabled={isLoggingIn} // Disable input while logging in
+                        disabled={isLoggingIn}
                     />
-                    <input
-                        type="password"
-                        placeholder={language === 'fa' ? 'رمز عبور' : 'Password'}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-800"
-                        value={passwordInput}
-                        onChange={(e) => setPasswordInput(e.target.value)}
-                        required
-                        disabled={isLoggingIn} // Disable input while logging in
-                    />
-                    {error && ( // Using local error state for LoginPage
+                    <div className="relative">
+                        <input
+                            type={showPassword ? 'text' : 'password'}
+                            placeholder={language === 'fa' ? 'رمز عبور' : 'Password'}
+                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-800 transition"
+                            value={passwordInput}
+                            onChange={(e) => setPasswordInput(e.target.value)}
+                            required
+                            disabled={isLoggingIn}
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            className={`absolute top-1/2 -translate-y-1/2 ${language === 'fa' ? 'left-3' : 'right-3'} text-xs text-slate-400 hover:text-slate-600`}
+                        >
+                            {showPassword ? (language === 'fa' ? 'مخفی' : 'Hide') : (language === 'fa' ? 'نمایش' : 'Show')}
+                        </button>
+                    </div>
+                    {error && (
                         <p className="text-red-500 text-sm mt-2">{error}</p>
                     )}
                     <button
-                        onClick={handleLogin}
-                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center"
-                        disabled={isLoggingIn} // Disable button while logging in
+                        type="submit"
+                        className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center"
+                        disabled={isLoggingIn}
                     >
                         {isLoggingIn ? (
                             <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -83,7 +98,7 @@ const LoginPage = ({ setLoggedIn, language, setError: setAppError, setLoading })
                             language === 'fa' ? 'ورود' : 'Login'
                         )}
                     </button>
-                </div>
+                </form>
             </div>
         </div>
     );
