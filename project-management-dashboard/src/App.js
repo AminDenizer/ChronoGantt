@@ -152,7 +152,7 @@ function App() {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-900 p-6 font-vazirmatn flex flex-col items-center" dir={language === 'fa' ? 'rtl' : 'ltr'}>
-            {isLoggedIn && (
+            {loggedInUserRole && (
             <header className="w-full max-w-7xl bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-200">
                 <div className="flex justify-between items-center mb-6">
                     <h1 className="text-3xl font-bold text-gray-800">
@@ -187,6 +187,7 @@ function App() {
                             <LoginPage
                                 setLoggedIn={handleLoginSuccess}
                                 language={language}
+                                setLanguage={setLanguage}
                                 setError={setError}
                                 setLoading={setLoading}
                             />
