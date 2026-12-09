@@ -59,7 +59,7 @@ const LoginPage = ({ setLoggedIn, language, setLanguage, setError: setAppError }
                 <div className="bg-white/95 p-8 md:p-10 flex flex-col justify-center">
                     <div className="flex items-center justify-between mb-6">
                         <a
-                            href="https://github.com/AminDenizer/Project-041"
+                            href="https://github.com/AminDenizer/ChronoGantt"
                             target="_blank"
                             rel="noopener noreferrer"
                             title="GitHub"
