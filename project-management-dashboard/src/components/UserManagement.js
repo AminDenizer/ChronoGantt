@@ -136,8 +136,8 @@ const UserManagement = ({ users, language, setAppError, setAppLoading, loadAllDa
                         value={editingUser ? editingUser.role : newUserRole}
                         onChange={(e) => editingUser ? setEditingUser({ ...editingUser, role: e.target.value }) : setNewUserRole(e.target.value)}
                     >
-                        <option value="admin">admin</option>
-                        <option value="worker">Employee (کارمند)</option>
+                        <option value="admin">{language === 'fa' ? 'مدیر سیستم' : 'Admin'}</option>
+                        <option value="worker">{language === 'fa' ? 'کارمند' : 'Employee'}</option>
                     </select>
                 </div>
                 <div className="md:col-span-2">
