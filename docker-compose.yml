@@ -41,6 +41,7 @@ services:
     restart: always
     volumes:
       - ./my-backend:/app
+      - /app/node_modules
     networks:
       - app_network
 

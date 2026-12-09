@@ -1,114 +1,189 @@
 {
   "info": {
-    "name": "Project-041 API Collection",
-    "description": "Sequential API test collection for Project-041 (Users, Tasks, ReportLinks, ReportSubCategories). Change `baseUrl` to your VPS URL when deploying.",
+    "name": "Project-041 Full API Runner",
+    "description": "Complete CRUD & Demo Runner for Project-041. Change `baseUrl` to your VPS IP/domain when deploying.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost/api" },
-    { "key": "appId", "value": "myganttproject-471e7" },
-    { "key": "adminUser", "value": "admin" },
-    { "key": "adminPass", "value": "admin" },
-    { "key": "workerUser", "value": "worker1" },
-    { "key": "workerPass", "value": "worker1" },
-    { "key": "createdTaskId", "value": "" }
+    { "key": "baseUrl", "value": "http://localhost/api", "type": "string" },
+    { "key": "appId", "value": "myganttproject-471e7", "type": "string" },
+    { "key": "tempUserId", "value": "", "type": "string" },
+    { "key": "tempTaskId", "value": "", "type": "string" },
+    { "key": "tempSubCatId", "value": "", "type": "string" },
+    { "key": "tempLinkId", "value": "", "type": "string" }
   ],
   "item": [
     {
-      "name": "1. Login Admin",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"username\": \"{{adminUser}}\",\n  \"password\": \"{{adminPass}}\",\n  \"appId\": \"{{appId}}\"\n}"
-        },
-        "url": {
-          "raw": "{{baseUrl}}/users/login",
-          "host": ["{{baseUrl}}"],
-          "path": ["users", "login"]
-        }
-      }
-    },
-    {
-      "name": "2. Login Worker",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"username\": \"{{workerUser}}\",\n  \"password\": \"{{workerPass}}\",\n  \"appId\": \"{{appId}}\"\n}"
-        },
-        "url": {
-          "raw": "{{baseUrl}}/users/login",
-          "host": ["{{baseUrl}}"],
-          "path": ["users", "login"]
-        }
-      }
-    },
-    {
-      "name": "3. Get All Users",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "{{baseUrl}}/users?appId={{appId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["users"],
-          "query": [{ "key": "appId", "value": "{{appId}}" }]
-        }
-      }
-    },
-    {
-      "name": "4. Get All Tasks",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "{{baseUrl}}/tasks?appId={{appId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["tasks"],
-          "query": [{ "key": "appId", "value": "{{appId}}" }]
-        }
-      }
-    },
-    {
-      "name": "5. Create Test Task",
-      "event": [
+      "name": "1. Users",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "var json = pm.response.json();",
-              "if (json && json._id) { pm.collectionVariables.set('createdTaskId', json._id); }"
-            ],
-            "type": "text/javascript"
+          "name": "Create Temp User",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+            "const json = pm.response.json();",
+            "if (json._id || json.id || (json.user && json.user._id)) {",
+            "  pm.collectionVariables.set('tempUserId', json._id || json.id || json.user._id);",
+            "}"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appId\": \"{{appId}}\",\n  \"username\": \"postman_test_user\",\n  \"password\": \"123\",\n  \"role\": \"worker\",\n  \"isActive\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/users/createUser", "host": ["{{baseUrl}}"], "path": ["users", "createUser"] }
+          }
+        },
+        {
+          "name": "Login Temp User",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appId\": \"{{appId}}\",\n  \"username\": \"postman_test_user\",\n  \"password\": \"123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/users/login", "host": ["{{baseUrl}}"], "path": ["users", "login"] }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/users/{{appId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{appId}}"] }
+          }
+        },
+        {
+          "name": "Delete Temp User",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/users/{{appId}}/{{tempUserId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{appId}}", "{{tempUserId}}"] }
           }
         }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Postman Test Task\",\n  \"description\": \"Created via Postman Collection Runner\",\n  \"assignedTo\": \"{{workerUser}}\",\n  \"status\": \"pending\",\n  \"appId\": \"{{appId}}\"\n}"
-        },
-        "url": {
-          "raw": "{{baseUrl}}/tasks",
-          "host": ["{{baseUrl}}"],
-          "path": ["tasks"]
-        }
-      }
+      ]
     },
     {
-      "name": "6. Get Report Links",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "{{baseUrl}}/reportLinks?appId={{appId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["reportLinks"],
-          "query": [{ "key": "appId", "value": "{{appId}}" }]
+      "name": "2. Tasks",
+      "item": [
+        {
+          "name": "Create Temp Task",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+            "const json = pm.response.json();",
+            "if (json._id || json.id || (json.task && json.task._id)) {",
+            "  pm.collectionVariables.set('tempTaskId', json._id || json.id || json.task._id);",
+            "}"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fa\": \"تسک تست پستمن\",\n  \"en\": \"Postman Test Task\",\n  \"ownerId\": \"peyman\",\n  \"startDate\": \"2026-12-09\",\n  \"endDate\": \"2026-12-10\",\n  \"isComplete\": false,\n  \"dayColor\": \"blue\"\n}" },
+            "url": { "raw": "{{baseUrl}}/tasks/{{appId}}", "host": ["{{baseUrl}}"], "path": ["tasks", "{{appId}}"] }
+          }
+        },
+        {
+          "name": "Get All Tasks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/tasks/{{appId}}", "host": ["{{baseUrl}}"], "path": ["tasks", "{{appId}}"] }
+          }
+        },
+        {
+          "name": "Delete Temp Task",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/tasks/{{appId}}/{{tempTaskId}}", "host": ["{{baseUrl}}"], "path": ["tasks", "{{appId}}", "{{tempTaskId}}"] }
+          }
         }
-      }
+      ]
+    },
+    {
+      "name": "3. ReportSubCategories",
+      "item": [
+        {
+          "name": "Create Temp SubCategory",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+            "const json = pm.response.json();",
+            "if (json._id || json.id) { pm.collectionVariables.set('tempSubCatId', json._id || json.id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"دسته‌بندی تست پستمن\",\n  \"category\": \"Test\"\n}" },
+            "url": { "raw": "{{baseUrl}}/report-sub-categories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-sub-categories", "{{appId}}"] }
+          }
+        },
+        {
+          "name": "Get SubCategories",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/report-sub-categories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-sub-categories", "{{appId}}"] }
+          }
+        },
+        {
+          "name": "Delete Temp SubCategory",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/report-sub-categories/{{appId}}/{{tempSubCatId}}", "host": ["{{baseUrl}}"], "path": ["report-sub-categories", "{{appId}}", "{{tempSubCatId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. ReportLinks",
+      "item": [
+        {
+          "name": "Create Temp ReportLink",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+            "const json = pm.response.json();",
+            "if (json._id || json.id) { pm.collectionVariables.set('tempLinkId', json._id || json.id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"لینک تست پستمن\",\n  \"url\": \"/api/samples/worker1-timetable.pdf\",\n  \"reportSubCategory\": \"گزارش‌های پیشرفت پروژه\"\n}" },
+            "url": { "raw": "{{baseUrl}}/report-links/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-links", "{{appId}}"] }
+          }
+        },
+        {
+          "name": "Get ReportLinks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/report-links/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-links", "{{appId}}"] }
+          }
+        },
+        {
+          "name": "Delete Temp ReportLink",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/report-links/{{appId}}/{{tempLinkId}}", "host": ["{{baseUrl}}"], "path": ["report-links", "{{appId}}", "{{tempLinkId}}"] }
+          }
+        }
+      ]
     }
   ]
 }
