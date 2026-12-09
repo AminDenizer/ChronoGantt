@@ -6,6 +6,7 @@ const LoginPage = ({ setLoggedIn, language, setError: setAppError }) => {
     const [usernameInput, setUsernameInput] = useState('');
     const [passwordInput, setPasswordInput] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [showForgotInfo, setShowForgotInfo] = useState(false);
     const [error, setError] = useState('');
     const [isLoggingIn, setIsLoggingIn] = useState(false);
 
@@ -31,61 +32,57 @@ const LoginPage = ({ setLoggedIn, language, setError: setAppError }) => {
     };
 
     return (
-        <div className="relative w-full max-w-5xl mx-auto py-6 px-4 font-vazirmatn" dir={language === 'fa' ? 'rtl' : 'ltr'}>
-            {/* Subtle animated fiber-optic SVG background */}
-            <svg className="pointer-events-none fixed inset-0 w-full h-full opacity-20 z-0" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="fiberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#38bdf8" />
-                        <stop offset="50%" stopColor="#818cf8" />
-                        <stop offset="100%" stopColor="#22d3ee" />
-                    </linearGradient>
-                </defs>
-                <path d="M-100,200 Q300,50 700,260 T1500,180" fill="none" stroke="url(#fiberGrad)" strokeWidth="1.5" strokeDasharray="8 6">
-                    <animate attributeName="stroke-dashoffset" from="0" to="140" dur="12s" repeatCount="indefinite" />
-                </path>
-                <path d="M-50,480 Q400,320 850,500 T1600,400" fill="none" stroke="url(#fiberGrad)" strokeWidth="1.2" strokeDasharray="6 8">
-                    <animate attributeName="stroke-dashoffset" from="140" to="0" dur="15s" repeatCount="indefinite" />
-                </path>
-                <circle cx="22%" cy="28%" r="3" fill="#38bdf8">
-                    <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="78%" cy="68%" r="3" fill="#22d3ee">
-                    <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" repeatCount="indefinite" />
-                </circle>
-            </svg>
+        <div className="relative w-full max-w-5xl mx-auto min-h-[calc(100vh-140px)] flex items-center justify-center px-4 font-vazirmatn" dir={language === 'fa' ? 'rtl' : 'ltr'}>
+            {/* Animated background glowing orbs + subtle waves */}
+            <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+                <div className="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/25 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }} />
+            </div>
 
             {/* Split-screen Glassmorphism Card */}
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-white/10 backdrop-blur-xl">
+            <div className="relative z-10 w-full grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-white/10 backdrop-blur-xl transition-all duration-500">
                 {/* Form Side */}
                 <div className="bg-white/95 p-8 md:p-10 flex flex-col justify-center">
-                    <div className="w-11 h-11 mb-4 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-md">
-                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
+                    {/* Top centered GitHub link */}
+                    <div className="flex justify-center mb-5">
+                        <a
+                            href="https://github.com/AminDenizer/Project-041"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Project-041 on GitHub"
+                            className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-900 text-slate-700 hover:text-white text-xs font-medium transition-all duration-300 shadow-sm"
+                        >
+                            <svg className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                                <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
+                            </svg>
+                            <span>AminDenizer / Project-041</span>
+                        </a>
                     </div>
-                    <h1 className="text-2xl font-bold text-slate-800 mb-1">
-                        {language === 'fa' ? 'ورود به داشبورد مدیریتی' : 'Management Dashboard Login'}
+
+                    <h1 className="text-2xl font-bold text-slate-800 text-center mb-1">
+                        {language === 'fa' ? 'ورود به داشبورد پروژه' : 'Project Dashboard Login'}
                     </h1>
-                    <p className="text-sm text-slate-500 mb-6">
-                        {language === 'fa' ? 'لطفاً نام کاربری و رمز عبور خود را وارد کنید' : 'Please enter your username and password'}
+                    <p className="text-sm text-slate-500 text-center mb-6">
+                        {language === 'fa' ? 'نام کاربری و رمز عبور خود را وارد کنید' : 'Enter your credentials to continue'}
                     </p>
 
                     <form onSubmit={handleLogin} className="space-y-4">
-                        <input
-                            type="text"
-                            placeholder={language === 'fa' ? 'نام کاربری' : 'Username'}
-                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-800 transition"
-                            value={usernameInput}
-                            onChange={(e) => setUsernameInput(e.target.value)}
-                            required
-                            disabled={isLoggingIn}
-                        />
+                        <div className="group">
+                            <input
+                                type="text"
+                                placeholder={language === 'fa' ? 'نام کاربری' : 'Username'}
+                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none text-slate-800 transition-all duration-200"
+                                value={usernameInput}
+                                onChange={(e) => setUsernameInput(e.target.value)}
+                                required
+                                disabled={isLoggingIn}
+                            />
+                        </div>
                         <div className="relative">
                             <input
                                 type={showPassword ? 'text' : 'password'}
                                 placeholder={language === 'fa' ? 'رمز عبور' : 'Password'}
-                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-800 transition"
+                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none text-slate-800 transition-all duration-200"
                                 value={passwordInput}
                                 onChange={(e) => setPasswordInput(e.target.value)}
                                 required
@@ -94,17 +91,35 @@ const LoginPage = ({ setLoggedIn, language, setError: setAppError }) => {
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className={`absolute top-1/2 -translate-y-1/2 ${language === 'fa' ? 'left-3' : 'right-3'} text-xs text-slate-400 hover:text-slate-600`}
+                                className={`absolute top-1/2 -translate-y-1/2 ${language === 'fa' ? 'left-3' : 'right-3'} text-xs text-slate-400 hover:text-cyan-600 transition-colors`}
                             >
                                 {showPassword ? (language === 'fa' ? 'مخفی' : 'Hide') : (language === 'fa' ? 'نمایش' : 'Show')}
                             </button>
                         </div>
 
-                        {error && <p className="text-red-500 text-sm">{error}</p>}
+                        <div className="flex justify-end">
+                            <button
+                                type="button"
+                                onClick={() => setShowForgotInfo(!showForgotInfo)}
+                                className="text-xs text-slate-400 hover:text-cyan-600 transition-colors"
+                            >
+                                {language === 'fa' ? 'فراموشی رمز عبور؟' : 'Forgot password?'}
+                            </button>
+                        </div>
+
+                        {showForgotInfo && (
+                            <div className="text-xs bg-cyan-50 text-cyan-800 border border-cyan-200 rounded-xl p-3 text-center">
+                                {language === 'fa'
+                                    ? 'برای بازیابی یا تغییر رمز عبور با مدیر سیستم (amin) هماهنگ کنید.'
+                                    : 'Please contact the system administrator (amin) to reset your password.'}
+                            </div>
+                        )}
+
+                        {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
                         <button
                             type="submit"
-                            className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center"
+                            className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg hover:shadow-cyan-500/25 flex items-center justify-center"
                             disabled={isLoggingIn}
                         >
                             {isLoggingIn ? (
@@ -113,42 +128,45 @@ const LoginPage = ({ setLoggedIn, language, setError: setAppError }) => {
                                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             ) : (
-                                language === 'fa' ? 'ورود' : 'Login'
+                                language === 'fa' ? 'ورود به سیستم' : 'Sign In'
                             )}
                         </button>
                     </form>
                 </div>
 
-                {/* Visual Info Side */}
-                <div className="hidden md:flex flex-col justify-between p-10 bg-gradient-to-br from-slate-900/90 via-blue-950/90 to-cyan-900/90 text-white">
+                {/* Visual Animated Gantt Side */}
+                <div className="hidden md:flex flex-col justify-between p-10 bg-gradient-to-br from-slate-900/95 via-blue-950/95 to-cyan-900/95 text-white">
                     <div>
                         <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 mb-4">
-                            FTTH / GPON Network
+                            Gantt Dashboard
                         </span>
-                        <h2 className="text-2xl font-bold leading-snug mb-3">
-                            {language === 'fa' ? 'سامانه مدیریت و پایش زیرساخت فیبر نوری' : 'Fiber Optic Infrastructure Management'}
+                        <h2 className="text-2xl font-bold leading-snug mb-2">
+                            {language === 'fa' ? 'مدیریت هوشمند زمان‌بندی پروژه' : 'Smart Project Timeline'}
                         </h2>
-                        <p className="text-sm text-slate-300 leading-relaxed">
+                        <p className="text-sm text-slate-300">
                             {language === 'fa'
-                                ? 'برنامه‌ریزی زمان‌بندی، پیگیری تسک‌های اجرایی پسیو و اکتیو، و دسترسی سریع به گزارش‌های فنی و گانت چارت.'
-                                : 'Schedule tracking, passive & active task management, technical PDF reports, and real-time Gantt visualization.'}
+                                ? 'پایش لحظه‌ای تسک‌ها، نمودار گانت تعاملی و گزارش‌های یکپارچه.'
+                                : 'Real-time task tracking, interactive Gantt chart, and unified reports.'}
                         </p>
                     </div>
 
-                    <div className="space-y-3 mt-8">
-                        <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm">
-                            <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <span>{language === 'fa' ? 'گانت چارت پویا و تقویم جلالی' : 'Dynamic Gantt Chart & Jalali Calendar'}</span>
+                    {/* Animated Gantt Chart Bars Preview */}
+                    <div className="my-8 space-y-3 bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div className="flex items-center justify-between text-[11px] text-slate-400 mb-2">
+                            <span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span>
                         </div>
-                        <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm">
-                            <span className="w-2 h-2 rounded-full bg-blue-400"></span>
-                            <span>{language === 'fa' ? 'گزارش‌های فنی OTDR و GPON' : 'OTDR & GPON Technical Reports'}</span>
-                        </div>
+                        <div className="h-3.5 w-3/4 rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 animate-pulse" />
+                        <div className="h-3.5 w-2/3 mr-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 animate-pulse" style={{ animationDelay: '0.4s' }} />
+                        <div className="h-3.5 w-1/2 mr-16 rounded-full bg-gradient-to-r from-indigo-400 to-purple-500 animate-pulse" style={{ animationDelay: '0.8s' }} />
+                        <div className="h-3.5 w-3/5 mr-6 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 animate-pulse" style={{ animationDelay: '1.2s' }} />
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-emerald-300 pt-6 border-t border-white/10">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>System Online • FTTH / GPON</span>
+                    <div className="flex items-center justify-between text-xs text-emerald-300 pt-4 border-t border-white/10">
+                        <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span>System Online</span>
+                        </div>
+                        <span className="text-slate-400">v1.0 • Dockerized</span>
                     </div>
                 </div>
             </div>
