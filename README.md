@@ -1,112 +1,80 @@
+# ⏱️ ChronoGantt — AI-Powered Project Management & Gantt Platform
 
-# 🧠 AI-Powered Project Management Dashboard (Gantt Dashboard)
+**ChronoGantt** is a full-stack, bilingual (**English / Persian**) project management and dynamic Gantt chart platform.  
+It combines a **Management Dashboard** (users, tasks, categories, and PDF reports), an interactive **Gantt Chart** with **AI Task Assistant** (powered by OpenAI-compatible / Chabokan AI), a **Node.js + Express + MongoDB** backend with **Swagger (OpenAPI 3.0)** documentation, and **Nginx** reverse proxy — all containerized with **Docker Compose**.
 
-
-## 🚀 Project Overview
-
-**AI-Powered Project Management Dashboard** is a full-stack platform designed to simplify project tracking and scheduling using dynamic **Gantt charts**.
-It helps project managers define tasks, assign users, and visualize progress in real time.
-
-The key differentiator is the built-in **Artificial Intelligence module**, which provides intelligent suggestions for task scheduling and resource optimization.
-Everything is fully **containerized** with Docker, allowing you to run the entire stack using just one command.
-
-
+---
 
 ## ✨ Key Features
 
-* 📊 **Dynamic Gantt Chart:** Real-time visualization of project tasks, dependencies, and timelines.
-* 🧩 **Comprehensive Admin Panel:** Manage users, tasks, and reports with full CRUD functionality.
-* 🤖 **AI Integration:** Smart recommendations for task prioritization and workload balancing.
-* 🌐 **Bilingual Support (EN/FA):** Seamlessly switch between English and Persian interfaces.
-* 🔐 **Secure Authentication:** JWT-based session management for both users and admins.
-* 🧾 **Interactive API Documentation:** Swagger-based OpenAPI interface for easy testing.
-* 🐳 **Fully Containerized:** One-command deployment with `docker-compose` for all services.
+- 📊 **Interactive Gantt Chart (`/Gant/`):** Real-time timeline visualization, day-color coding, task status tracking, and bilingual (`EN / FA`) UI.
+- 🤖 **AI Task Assistant:** On-demand per-task AI modal for **Task Details**, **Task Breakdown**, **Risk Assessment**, and **Resource Suggestions** in both Persian and English.
+- 🧩 **Admin & Worker Dashboard (`/`):** Manage users (`admin` / `worker`), tasks, report sub-categories, and PDF report links.
+- 📡 **Swagger / OpenAPI Docs (`/api/api-docs/`):** Interactive API documentation and live testing.
+- 🐳 **Dockerized Architecture:** One-command deployment with `docker compose up -d --build`.
+- 🧪 **Demo & Testing Suite:** Includes an interactive Windows demo/seed menu (`demo-menu.bat`), Chrome Swagger automation (`swagger-demo.py`), and a full CRUD Postman collection (`Project-041.postman_collection.json`).
 
+---
 
+## 🏗️ Architecture
 
-## 💻 Technology Stack
-
-| Layer                 | Technologies           |
-| :-------------------- | :--------------------- |
-| **Front-end**         | React.js, Tailwind CSS |
-| **Back-end**          | Node.js, Express.js    |
-| **Database**          | MongoDB                |
-| **API Documentation** | Swagger / OpenAPI      |
-| **Reverse Proxy**     | Nginx                  |
-| **Containerization**  | Docker, Docker Compose |
-
-
-
-## 🏛️ Project Architecture
-
-The project follows a **multi-service architecture** managed via `docker-compose`.
-**Nginx** serves as the **main gateway**, routing user requests to the appropriate service.
-
-### 🔁 Request Flow
-
-```
-User
- └──> Nginx (Port 80)
-       ├──> / → React Front-end (client)
-       └──> /api → Node.js Back-end (server)
-                     └──> MongoDB (database)
+```text
+Client (Browser / Postman)
+ └──> Nginx Reverse Proxy (:80)
+       ├──> /              → Admin & Worker Dashboard (React)
+       ├──> /Gant/         → ChronoGantt Chart + AI Assistant (React)
+       └──> /api/          → Node.js / Express Backend (:5000)
+                              ├──> /api/api-docs/  (Swagger UI)
+                              ├──> /api/samples/   (PDF Timetables & Reports)
+                              └──> MongoDB (:27017)
 ```
 
-### 📦 Services
+---
 
-1. **Nginx:** Reverse proxy routing frontend and backend traffic.
-2. **Client:** React-based web app providing the Gantt chart interface and admin panel.
-3. **Server:** Node.js API handling business logic, AI modules, and data processing.
-4. **MongoDB:** Database layer for storing users, tasks, and project reports.
+## 🚀 Quick Start (Docker)
 
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/AminDenizer/ChronoGantt.git
+   cd ChronoGantt
+   ```
 
+2. **Start all services:**
+   ```bash
+   docker compose up -d --build
+   ```
 
-## 🛠️ Getting Started
+3. **Access the platform:**
+   - **Dashboard:** `http://localhost/`
+   - **Gantt Chart:** `http://localhost/Gant/`
+   - **Swagger API Docs:** `http://localhost/api/api-docs/`
 
-### Prerequisites
+---
 
-Make sure you have **Docker** and **Docker Compose** installed on your system.
+## 🧪 Demo, Seed & API Testing
 
-### 1️⃣ Clone the repository
+- **Interactive Demo Menu (Windows):** Double-click `demo-menu.bat` (or run `demo-menu.ps1`) to step-by-step create the admin, workers, 20 tasks, report sub-categories, 6 PDF report links, run the Chrome Swagger demo, or reset the database.
+- **Postman Collection:** Import `Project-041.postman_collection.json`, set `baseUrl` (default `http://localhost/api`), and click **Run** to execute the full CRUD test suite.
 
-```bash
-git clone https://github.com/AminDenizer/Project-041.git
+---
+
+## 📁 Project Structure
+
+```text
+├── backend/                        # Express.js API, Mongoose models, Swagger & sample PDFs
+├── admin-dashboard/                # React Admin & Worker Dashboard
+├── gantt-frontend/                 # React ChronoGantt Chart & AI Assistant
+├── .github/workflows/              # GitHub Actions CI (Docker build check)
+├── nginx.conf                      # Nginx reverse proxy configuration
+├── docker-compose.yml              # Multi-container orchestration
+├── demo-menu.bat / demo-menu.ps1   # Interactive demo & database seed menu
+├── swagger-demo.py                 # Playwright Chrome automation for Swagger UI
+├── seed-data.json                  # Sample tasks, sub-categories & report links
+└── Project-041.postman_collection.json
 ```
 
-### 2️⃣ Start the application
-
-```bash
-docker-compose up -d
-```
-
-Once the containers are up, access the dashboard at:
-👉 [http://localhost](http://localhost)
-
-
-
-## 📡 API Documentation
-
-The interactive Swagger API docs are available at:
-
-```
-http://localhost/api/docs
-```
-
-
-
-## 🧩 Directory Structure
-
-```
-├── client/              # React frontend application
-├── server/              # Express backend and AI modules
-├── nginx/               # Reverse proxy configuration
-├── docker-compose.yml   # Service definitions
-└── README.md
-```
-
-
+---
 
 ## 📘 License
 
-This project is released under the **MIT License**.
-Please credit the authors if you use or modify this code. 💙
+Released under the **MIT License**.

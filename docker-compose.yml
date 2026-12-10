@@ -30,7 +30,7 @@ services:
       - app_network
 
   backend:
-    build: ./my-backend
+    build: ./backend
     container_name: backend_container
     environment:
       MONGODB_URI: mongodb://Denizer:IchBinAminDenizer@mongodb:27017/projectdb?authSource=admin
@@ -40,13 +40,13 @@ services:
       - mongodb
     restart: always
     volumes:
-      - ./my-backend:/app
+      - ./backend:/app
       - /app/node_modules
     networks:
       - app_network
 
   frontend_gantt:
-    build: ./gantt-chart-project
+    build: ./gantt-frontend
     container_name: frontend_gantt_container
     depends_on:
       - backend
@@ -55,7 +55,7 @@ services:
       - app_network
 
   frontend_admin:
-    build: ./project-management-dashboard
+    build: ./admin-dashboard
     container_name: frontend_admin_container
     depends_on:
       - backend
