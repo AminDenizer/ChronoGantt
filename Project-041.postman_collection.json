@@ -120,8 +120,8 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"name\": \"دسته‌بندی تست پستمن\",\n  \"category\": \"Test\"\n}" },
-            "url": { "raw": "{{baseUrl}}/report-sub-categories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-sub-categories", "{{appId}}"] }
+            "body": { "mode": "raw", "raw": "{\n  \"fa\": \"دسته‌بندی تست پستمن\",\n  \"en\": \"Postman Test SubCategory\"\n}" },
+            "url": { "raw": "{{baseUrl}}/reportSubCategories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportSubCategories", "{{appId}}"] }
           }
         },
         {
@@ -131,7 +131,7 @@
           ] } }],
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/report-sub-categories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-sub-categories", "{{appId}}"] }
+            "url": { "raw": "{{baseUrl}}/reportSubCategories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportSubCategories", "{{appId}}"] }
           }
         },
         {
@@ -141,7 +141,7 @@
           ] } }],
           "request": {
             "method": "DELETE",
-            "url": { "raw": "{{baseUrl}}/report-sub-categories/{{appId}}/{{tempSubCatId}}", "host": ["{{baseUrl}}"], "path": ["report-sub-categories", "{{appId}}", "{{tempSubCatId}}"] }
+            "url": { "raw": "{{baseUrl}}/reportSubCategories/{{appId}}/{{tempSubCatId}}", "host": ["{{baseUrl}}"], "path": ["reportSubCategories", "{{appId}}", "{{tempSubCatId}}"] }
           }
         }
       ]
@@ -159,8 +159,8 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"title\": \"لینک تست پستمن\",\n  \"url\": \"/api/samples/worker1-timetable.pdf\",\n  \"reportSubCategory\": \"گزارش‌های پیشرفت پروژه\"\n}" },
-            "url": { "raw": "{{baseUrl}}/report-links/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-links", "{{appId}}"] }
+            "body": { "mode": "raw", "raw": "{\n  \"nameFa\": \"لینک تست پستمن\",\n  \"nameEn\": \"Postman Test Link\",\n  \"url\": \"/api/samples/worker1-timetable.pdf\",\n  \"ownerId\": \"peyman\",\n  \"reportCategory\": \"workReports\",\n  \"reportSubCategory\": \"Daily Report\"\n}" },
+            "url": { "raw": "{{baseUrl}}/reportLinks/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportLinks", "{{appId}}"] }
           }
         },
         {
@@ -170,7 +170,7 @@
           ] } }],
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/report-links/{{appId}}", "host": ["{{baseUrl}}"], "path": ["report-links", "{{appId}}"] }
+            "url": { "raw": "{{baseUrl}}/reportLinks/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportLinks", "{{appId}}"] }
           }
         },
         {
@@ -180,7 +180,7 @@
           ] } }],
           "request": {
             "method": "DELETE",
-            "url": { "raw": "{{baseUrl}}/report-links/{{appId}}/{{tempLinkId}}", "host": ["{{baseUrl}}"], "path": ["report-links", "{{appId}}", "{{tempLinkId}}"] }
+            "url": { "raw": "{{baseUrl}}/reportLinks/{{appId}}/{{tempLinkId}}", "host": ["{{baseUrl}}"], "path": ["reportLinks", "{{appId}}", "{{tempLinkId}}"] }
           }
         }
       ]
