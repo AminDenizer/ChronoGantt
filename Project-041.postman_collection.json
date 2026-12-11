@@ -54,6 +54,10 @@
             "  if (found) pm.collectionVariables.set('tempUserId', found._id || found.id);",
             "}"
           ] } }],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/users/{{appId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{appId}}"] }
+          }
         },
         {
           "name": "Delete Temp User",
@@ -135,6 +139,10 @@
             "  if (found) pm.collectionVariables.set('tempSubCatId', found._id || found.id);",
             "}"
           ] } }],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/reportSubCategories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportSubCategories", "{{appId}}"] }
+          }
         },
         {
           "name": "Delete Temp SubCategory",
@@ -175,6 +183,10 @@
             "  if (found) pm.collectionVariables.set('tempLinkId', found._id || found.id);",
             "}"
           ] } }],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/reportLinks/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportLinks", "{{appId}}"] }
+          }
         },
         {
           "name": "Delete Temp ReportLink",
