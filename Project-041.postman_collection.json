@@ -47,12 +47,13 @@
         {
           "name": "Get All Users",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const arr = pm.response.json();",
+            "if (Array.isArray(arr)) {",
+            "  const found = arr.find(u => u.username === 'postman_test_user');",
+            "  if (found) pm.collectionVariables.set('tempUserId', found._id || found.id);",
+            "}"
           ] } }],
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/users/{{appId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{appId}}"] }
-          }
         },
         {
           "name": "Delete Temp User",
@@ -127,12 +128,13 @@
         {
           "name": "Get SubCategories",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const arr = pm.response.json();",
+            "if (Array.isArray(arr)) {",
+            "  const found = arr.find(s => s.en === 'Postman Test SubCategory');",
+            "  if (found) pm.collectionVariables.set('tempSubCatId', found._id || found.id);",
+            "}"
           ] } }],
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/reportSubCategories/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportSubCategories", "{{appId}}"] }
-          }
         },
         {
           "name": "Delete Temp SubCategory",
@@ -166,12 +168,13 @@
         {
           "name": "Get ReportLinks",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const arr = pm.response.json();",
+            "if (Array.isArray(arr)) {",
+            "  const found = arr.find(l => l.nameEn === 'Postman Test Link');",
+            "  if (found) pm.collectionVariables.set('tempLinkId', found._id || found.id);",
+            "}"
           ] } }],
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/reportLinks/{{appId}}", "host": ["{{baseUrl}}"], "path": ["reportLinks", "{{appId}}"] }
-          }
         },
         {
           "name": "Delete Temp ReportLink",
