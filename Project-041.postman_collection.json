@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Project-041 Full API Runner",
+    "name": "Postman Collection - Project 041",
     "description": "Complete CRUD & Demo Runner for Project-041. Change `baseUrl` to your VPS IP/domain when deploying.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
