@@ -21,8 +21,8 @@
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
             "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
             "const json = pm.response.json();",
-            "if (json._id || json.id || (json.user && json.user._id)) {",
-            "  pm.collectionVariables.set('tempUserId', json._id || json.id || json.user._id);",
+            "if (json.userId || json._id || json.id || (json.user && (json.user._id || json.user.id))) {",
+            "  pm.collectionVariables.set('tempUserId', json.userId || json._id || json.id || json.user._id || json.user.id);",
             "}"
           ] } }],
           "request": {
@@ -115,7 +115,7 @@
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
             "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
             "const json = pm.response.json();",
-            "if (json._id || json.id) { pm.collectionVariables.set('tempSubCatId', json._id || json.id); }"
+            "if (json._id || json.id || (json.subCategory && (json.subCategory._id || json.subCategory.id))) { pm.collectionVariables.set('tempSubCatId', (json.subCategory && (json.subCategory._id || json.subCategory.id)) || json._id || json.id); }"
           ] } }],
           "request": {
             "method": "POST",
@@ -154,7 +154,7 @@
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
             "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
             "const json = pm.response.json();",
-            "if (json._id || json.id) { pm.collectionVariables.set('tempLinkId', json._id || json.id); }"
+            "if (json._id || json.id || (json.reportLink && (json.reportLink._id || json.reportLink.id))) { pm.collectionVariables.set('tempLinkId', (json.reportLink && (json.reportLink._id || json.reportLink.id)) || json._id || json.id); }"
           ] } }],
           "request": {
             "method": "POST",
